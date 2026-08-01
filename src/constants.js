@@ -114,7 +114,7 @@ export const EXPERIENCE_ENTRIES = [
     employmentType: 'Full-time',
     period: 'Current',
     current: true,
-    skills: ['Python', 'TypeScript', 'CI/CD', 'AWS', 'PostgreSQL', 'Terraform', 'AI'],
+    skills: ['Angular','Reactjs', 'Nodejs', 'TypeScript', 'CI/CD', 'AWS', 'PostgreSQL', 'Terraform', 'AI', 'Python'],
   },
   {
     role: 'Graduate Engineer',
@@ -124,6 +124,6 @@ export const EXPERIENCE_ENTRIES = [
     employmentType: 'Full-time',
     period: 'Previous',
     current: false,
-    skills: ['Python', 'JavaScript', 'CI/CD', 'AWS', 'Terraform', 'Git'],
+    skills: ['Python', 'JavaScript', 'CI/CD', 'AWS', 'Terraform', 'Git', 'AI'],
   },
 ];
