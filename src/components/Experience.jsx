@@ -7,27 +7,9 @@ import {
     ArrowRight,
     ExternalLink,
 } from "lucide-react";
+import { EXPERIENCE_ENTRIES } from '../constants.js';
 
 const Experience = () => {
-    const experiences = [
-        {
-            role: "Software Engineer",
-            company: "Humanetics India.",
-            url: "https://www.humaneticsgroup.com/",
-            location: "Bengaluru, India",
-            type: "Full-time",
-            skills: ["Python", "Typescript", "CI/CD", "AWS", "PostgreSQL", "Terraform", "AI"],
-            current: true,
-        },
-        {
-            role: "Graduate Engineer",
-            company: "Cisco Systems.",
-            url: "https://www.cisco.com/",
-            location: "Bengaluru, India",
-            type: "Full-time",
-            skills: ["Python", "Javascript", "CI/CD", "AWS", "Terraform", "Git"]
-        }
-    ]
     return (
         <section className="py-8 md:py-16 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-b from-gray-900 to-gray-950">
@@ -54,7 +36,7 @@ const Experience = () => {
                     {/* Timeline line */}
                     <div className='absolute left-6 md:left-1/2 top-0 h-full w-px bg-gradient-to-b from-purple-500/70 via-purple-400/50 to-transparent z-0' />
                     <div className="w-full">
-                        {experiences.map((exp, index) => (
+                        {EXPERIENCE_ENTRIES.map((experience, index) => (
                             <motion.div
                                 key={index}
                                 initial={{ opacity: 0, x: 0, y: 50 }}
@@ -66,14 +48,14 @@ const Experience = () => {
                                 <div className='hidden md:block absolute left-4 md:left-1/2 -translate-x-1/2'>
                                     <div
                                         className={`w-12 md:w-16 h-12 md:h-16 rounded-xl md:rounded-2xl rotate-45 flex items-center justify-center
-                                ${exp.current ?
+                                ${experience.current ?
                                                 "bg-purple-500/30 ring-2 ring-purple-500"
                                                 : "bg-gray-800 ring-2 ring-gray-700"
                                             }`}
                                     >
                                         <CircleDot
                                             size={16}
-                                            className={`-rotate-45 ${exp.current ? "text-purple-400" : "text-gray-400"
+                                            className={`-rotate-45 ${experience.current ? "text-purple-400" : "text-gray-400"
                                                 }`}
                                         />
                                     </div>
@@ -87,11 +69,11 @@ const Experience = () => {
                                         <div className="hidden md:block absolute top-8 w-8 h-px bg-gradient-to-r from-purple-500/70 to-transparent" />
                                         <div className='backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 bg-white/[0.07] border border-purple-500/30 hover:bg-white/[0.12] transition-all duration-500 shadow-lg'>
                                             {
-                                                exp.current && (
+                                                experience.current && (
                                                     <div className='flex items-center gap-2 mb-4'>
                                                         <div className='w-2 h-2 rounded-full bg-purple-500 animate-pulse' />
                                                         <span className='text-sm text-purple-400 font-medium'>
-                                                            Present
+                                                            {experience.period}
                                                         </span>
                                                     </div>
                                                 )}
@@ -103,26 +85,26 @@ const Experience = () => {
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="flex gap-2 items-center"
-                                                            href={exp.url}
+                                                            href={experience.url}
                                                             // onClick={() => handelExternalLink(exp.company)}
                                                         >
-                                                            {exp.company} <ExternalLink size={16} />
+                                                            {experience.company} <ExternalLink size={16} />
                                                         </a>
                                                     </h3>
                                                     <div className="flex flex-wrap gap-3 md:gap-4 text-sm md:text-base text-gray-400">
                                                         <div className="flex items-center gap-2">
                                                             <Building2 size={16} className="text-purple-400" />
-                                                            <span>{exp.role}</span>
+                                                            <span>{experience.role}</span>
                                                         </div>
                                                         <div className="flex items-center gap-2">
                                                             <MapPin size={16} className="text-purple-400" />
-                                                            <span>{exp.location}</span>
+                                                            <span>{experience.location}</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-2">
-                                                {exp.skills.map((skill, i) => (
+                                                {experience.skills.map((skill, i) => (
                                                     <span
                                                         key={i}
                                                         className="px-3 md:px-4 py-1 md:py-1.5 text-xs md:text-sm font-medium rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/20 hover:bg-purple-500/20 transition-all duration-300"
@@ -132,7 +114,7 @@ const Experience = () => {
                                                 ))}
                                             </div>
                                         </div>
-                                        {index < experiences.length - 1 && (
+                                        {index < EXPERIENCE_ENTRIES.length - 1 && (
                                             <div className="hidden md:block absolute -bottom-14 left-1/2 transform -translate-x-1/2">
                                                 <ArrowRight
                                                     size={20}
@@ -153,4 +135,3 @@ const Experience = () => {
 };
 
 export default Experience
-

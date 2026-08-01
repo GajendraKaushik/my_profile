@@ -104,3 +104,26 @@ export const DEVELOPER_SKILLS = [
   { name: 'Git', iconKey: 'git', note: 'git blame → git shame → git fix.' },
   { name: 'Node.js', iconKey: 'nodejs', note: 'Async all the way down.' },
 ];
+
+export const EXPERIENCE_ENTRIES = [
+  {
+    role: 'Software Engineer',
+    company: 'Humanetics India',
+    url: 'https://www.humaneticsgroup.com/',
+    location: 'Bengaluru, India',
+    employmentType: 'Full-time',
+    period: 'Current',
+    current: true,
+    skills: ['Python', 'TypeScript', 'CI/CD', 'AWS', 'PostgreSQL', 'Terraform', 'AI'],
+  },
+  {
+    role: 'Graduate Engineer',
+    company: 'Cisco Systems',
+    url: 'https://www.cisco.com/',
+    location: 'Bengaluru, India',
+    employmentType: 'Full-time',
+    period: 'Previous',
+    current: false,
+    skills: ['Python', 'JavaScript', 'CI/CD', 'AWS', 'Terraform', 'Git'],
+  },
+];
