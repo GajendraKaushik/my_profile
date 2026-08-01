@@ -1,0 +1,30 @@
+.profile-hero {
+  isolation: isolate;
+}
+
+.profile-hero__overlay {
+  pointer-events: none;
+}
+
+.profile-hero__summary {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing: 0.02em;
+}
+
+.profile-hero__image-shell {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+}
+
+.profile-hero__mobile-image {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+}
+
+.profile-hero__social-link {
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-hero__social-link:hover {
+  transform: translateY(-2px);
+}

@@ -41,13 +41,13 @@ export const HERO_SOCIAL_LINKS = [
 export const HERO_VIEWER_CONTENT = {
   recruiter: {
     badge: FULL_NAME,
-    headline: 'I build reliable products with a strong engineering foundation.',
-    headlineAccent: 'For teams that care about scale.',
-    summaryLine: 'Software Engineer focused on practical systems, dependable delivery, and product-minded execution.',
+    headline: 'I build products users enjoy',
+    headlineAccent: 'and engineers trust.',
+    summaryLine: '3 years • Angular • React • Node.js • GraphQL • AWS • Building software that scales with teams.',
     about:
-      'I enjoy building software that balances clean user experience with strong backend design. I care about maintainable systems, thoughtful implementation, and shipping work that teams can trust.',
+      'Software Engineer specializing in Angular, React, Node.js, GraphQL, and AWS. I enjoy building scalable web applications with reusable systems, maintainable code, and seamless user experiences that teams can confidently build on.',
     primaryAction: {
-      label: 'Let’s talk about your team',
+      label: 'Let’s talk how can i help your team',
       href: MAILTO,
       external: false,
     },
@@ -59,11 +59,10 @@ export const HERO_VIEWER_CONTENT = {
   },
   developer: {
     badge: FULL_NAME,
-    headline: 'I like building clear systems and learning through real implementation.',
-    headlineAccent: 'Code, tradeoffs, and iteration.',
-    summaryLine: 'React on the front end, backend systems underneath, and a steady focus on clean, readable engineering.',
-    about:
-      'I enjoy understanding how things are built end to end. My preference is simple architecture, readable code, and shipping features in a way that stays maintainable as the product grows.',
+    headline: 'Understand the product.',
+    headlineAccent: 'Everything else follows.',
+    summaryLine: 'Break complex problems into simple systems.',
+    about: 'I enjoy understanding the product before writing code. Once the problem is clear, I break it down into smaller, manageable systems and focus on solving one problem at a time. I believe this leads to simpler architecture, cleaner code, and software that is easier to maintain as it grows.',
     primaryAction: {
       label: 'See my GitHub work',
       href: GITHUB_URL,

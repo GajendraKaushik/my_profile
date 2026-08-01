@@ -1,4 +1,4 @@
-export const FULL_NAME = 'Gajendra Kumar Kaushik';
+export const FULL_NAME = 'Gajendra Kaushik';
 export const TITLE = 'Software Engineer';
 
 export const EMAIL = 'gajendrakaushik128@gmail.com';
