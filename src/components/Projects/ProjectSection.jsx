@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
 import { DUMMY_PROJECTS } from '../../constants.js';
 import { useViewer } from '../../context/ViewerContext.jsx';
+import { getTechVisual } from '../../data/techVisuals.js';
 
 function SectionLabel({ children, color }) {
   return (
@@ -50,20 +51,47 @@ function ProjectCard({ project, accent }) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2.5">
-        {project.stack.map((tech) => (
-          <span
-            key={tech}
-            className="px-3 py-1 text-xs font-semibold rounded-xl border font-mono"
-            style={{
-              color: 'var(--fg-2)',
-              borderColor: 'rgba(255,255,255,0.10)',
-              background: 'rgba(255,255,255,0.03)',
-            }}
-          >
-            {tech}
-          </span>
-        ))}
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        {project.stack.map((tech) => {
+          const techVisual = getTechVisual(tech);
+          const IconComponent = techVisual.icon;
+          const assetPath = techVisual.assetPath;
+
+          return (
+            <div
+              key={tech}
+              className="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold"
+              style={{
+                color: 'var(--fg-2)',
+                borderColor: 'rgba(255,255,255,0.10)',
+                background: 'rgba(255,255,255,0.03)',
+              }}
+              title={techVisual.label}
+            >
+              <span
+                className="flex h-6 w-6 items-center justify-center rounded-md"
+                style={{
+                  color: accent,
+                  background: `${accent}10`,
+                }}
+              >
+                {assetPath ? (
+                  <img
+                    src={assetPath}
+                    alt={techVisual.label}
+                    className="h-4 w-4 object-contain"
+                    draggable="false"
+                  />
+                ) : IconComponent ? (
+                  <IconComponent size={14} />
+                ) : (
+                  <span className="text-[10px] font-mono">{techVisual.shortLabel}</span>
+                )}
+              </span>
+              <span className="font-mono">{techVisual.label}</span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-6 flex flex-wrap gap-6 text-sm font-mono">

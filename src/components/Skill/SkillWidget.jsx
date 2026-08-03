@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 export default function SkillWidget({
   name,
   Icon,
+  assetPath,
+  shortLabel,
   note,
   index,
   accent,
@@ -31,8 +33,26 @@ export default function SkillWidget({
       style={baseStyle}
     >
       <div className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-lg flex items-center justify-center select-none">
-          {Icon ? <Icon size={28} className="text-slate-200/90" /> : null}
+        <div
+          className="h-11 w-11 rounded-lg flex items-center justify-center select-none"
+          style={{
+            background: `${accent}10`,
+          }}
+        >
+          {assetPath ? (
+            <img
+              src={assetPath}
+              alt={name}
+              className="h-7 w-7 object-contain"
+              draggable="false"
+            />
+          ) : Icon ? (
+            <Icon size={28} className="text-slate-200/90" />
+          ) : (
+            <span className="text-xs font-mono" style={{ color: accent }}>
+              {shortLabel}
+            </span>
+          )}
         </div>
         <div className="min-w-0">
           <div className="text-sm font-semibold text-slate-100">{name}</div>

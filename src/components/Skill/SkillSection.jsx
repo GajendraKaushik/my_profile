@@ -3,44 +3,12 @@ import { motion } from 'framer-motion';
 import { RECRUITER_SKILL_GROUPS, DEVELOPER_SKILLS } from '../../constants.js';
 import { useViewer, VIEWER_TYPES } from '../../context/ViewerContext.jsx';
 import SkillWidget from './SkillWidget.jsx';
-import {
-  SiAngular,
-  SiAmazon,
-  SiDjango,
-  SiDocker,
-  SiGit,
-  SiMongodb,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPython,
-  SiReact,
-  SiSpringboot,
-  SiTailwindcss,
-  SiTypescript,
-} from 'react-icons/si';
-import { FaJava } from 'react-icons/fa';
+import { getTechVisual } from '../../data/techVisuals.js';
 
 const SkillSection = () => {
   const { accent, viewerType } = useViewer();
   const isRecruiter = viewerType === VIEWER_TYPES.recruiter;
   const canvasRef = useRef(null);
-
-  const icons = {
-    angular: SiAngular,
-    aws: SiAmazon,
-    django: SiDjango,
-    docker: SiDocker,
-    git: SiGit,
-    java: FaJava,
-    mongodb: SiMongodb,
-    nodejs: SiNodedotjs,
-    postgresql: SiPostgresql,
-    python: SiPython,
-    react: SiReact,
-    springboot: SiSpringboot,
-    tailwind: SiTailwindcss,
-    typescript: SiTypescript,
-  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -194,7 +162,7 @@ const SkillSection = () => {
 
                 <div className="grid grid-cols-2 border-t" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
                   {group.skills.map((skill, index) => {
-                    const Icon = icons[skill.iconKey];
+                    const techVisual = getTechVisual(skill.iconKey);
                     const isRight = index % 2 === 1;
                     const isBottom = index >= 2;
                     return (
@@ -208,8 +176,24 @@ const SkillSection = () => {
                         style={{ borderColor: 'rgba(255,255,255,0.08)' }}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 flex items-center justify-center">
-                            {Icon ? <Icon size={26} className="text-slate-200/90" /> : null}
+                          <div
+                            className="flex h-10 w-10 items-center justify-center rounded-lg"
+                            style={{ background: `${accent}10` }}
+                          >
+                            {techVisual.assetPath ? (
+                              <img
+                                src={techVisual.assetPath}
+                                alt={skill.name}
+                                className="h-6 w-6 object-contain"
+                                draggable="false"
+                              />
+                            ) : techVisual.icon ? (
+                              <techVisual.icon size={24} className="text-slate-200/90" />
+                            ) : (
+                              <span className="text-[10px] font-mono" style={{ color: accent }}>
+                                {techVisual.shortLabel}
+                              </span>
+                            )}
                           </div>
                           <div className="text-sm text-slate-200/80">{skill.name}</div>
                         </div>
@@ -223,16 +207,23 @@ const SkillSection = () => {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {DEVELOPER_SKILLS.map((skill, index) => (
+              (() => {
+                const techVisual = getTechVisual(skill.iconKey);
+                return (
               <SkillWidget
                 key={skill.name}
                 name={skill.name}
-                Icon={icons[skill.iconKey]}
+                Icon={techVisual.icon}
+                assetPath={techVisual.assetPath}
+                shortLabel={techVisual.shortLabel}
                 note={skill.note}
                 index={index}
                 accent={accent}
                 variant="tile"
                 className="rounded-2xl px-6 py-5"
               />
+                );
+              })()
             ))}
           </div>
         )}
