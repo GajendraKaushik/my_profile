@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { Github } from 'lucide-react';
 import { DUMMY_PROJECTS } from '../../constants.js';
 import { useViewer } from '../../context/ViewerContext.jsx';
 import { getTechVisual } from '../../data/techVisuals.js';
@@ -103,15 +103,6 @@ function ProjectCard({ project, accent }) {
           style={{ color: '#f2c078' }}
         >
           View Code <Github size={16} />
-        </a>
-        <a
-          href={project.demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 transition-colors"
-          style={{ color: 'var(--fg-3)' }}
-        >
-          Live Demo <ExternalLink size={16} />
         </a>
       </div>
     </motion.div>

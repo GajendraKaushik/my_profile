@@ -8,6 +8,7 @@ export const LINKEDIN_HANDLE = 'gaj3';
 export const GITHUB_URL = `https://github.com/${GITHUB_USERNAME}`;
 export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_HANDLE}/`;
 export const MAILTO = `mailto:${EMAIL}`;
+export const CODING_PROFILE_URL = 'https://takeuforward.org/profile/Gajendra_Kaushik';
 
 export const PROFILE_PIC_URL =
   'https://github.com/GajendraKaushik/certificates_and_achievements/raw/main/Images/black.jpeg';
@@ -16,26 +17,26 @@ export const RESUME_PDF_URL = '#';
 
 export const DUMMY_PROJECTS = [
   {
-    title: 'Full-Stack Project One',
+    title: 'Sports Store',
     problem:
-      'Placeholder project to showcase an end-to-end build: UI, API, and database working together.',
+      'I wanted to build a full-stack sports store where users can browse products, manage carts, and complete a complete purchase flow.',
     solution:
-      'Responsive frontend with a backend API and persistence layer. Structure kept modular for easy scaling.',
+      'Built the application from scratch using a modular React, Node.js, Express, and MongoDB architecture with reusable frontend and backend layers.',
     impact:
-      'Demonstrates product delivery mindset: clear requirements, maintainable architecture, and clean UX.',
-    stack: ['React', 'Node.js', 'Database'],
+      'Helped me learn system design, modular development, and how to structure a real product end to end instead of building isolated features.',
+    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     githubUrl: '#',
     demoUrl: '#',
   },
   {
-    title: 'Full-Stack Project Two',
+    title: 'Video to Script',
     problem:
-      'Placeholder project to highlight full-stack patterns like authentication, CRUD flows, and deployment readiness.',
+      'I wanted to design a backend workflow that can take a video source, extract transcript content, and turn it into a usable script through a production-minded pipeline.',
     solution:
-      'Frontend + backend API with a simple data model and reusable components; designed for iterative improvements.',
+      'Planned the system in layered phases with Express services, persistence, transcript processing, provider abstractions, and later AI-driven translation and script generation.',
     impact:
-      'Shows ability to ship a complete feature set and communicate tradeoffs clearly.',
-    stack: ['React', 'API', 'Database'],
+      'Strengthened my understanding of backend architecture, phased system design, clean interfaces, and how to grow a complex workflow without overbuilding too early.',
+    stack: ['Node.js', 'Express', 'MongoDB', 'API', 'AI'],
     githubUrl: '#',
     demoUrl: '#',
   },
@@ -65,9 +66,9 @@ export const RECRUITER_SKILL_GROUPS = [
     label: 'Backend Systems',
     skills: [
       { name: 'Python', iconKey: 'python' },
-      { name: 'Django', iconKey: 'django' },
-      { name: 'Java', iconKey: 'java' },
-      { name: 'Spring Boot', iconKey: 'springboot' },
+      { name: 'Node.js', iconKey: 'nodejs' },
+      { name: 'Express.js', iconKey: 'expressjs' },
+      { name: 'GraphQL', iconKey: 'graphql' },
     ],
   },
   {
@@ -84,7 +85,7 @@ export const RECRUITER_SKILL_GROUPS = [
     skills: [
       { name: 'AWS', iconKey: 'aws' },
       { name: 'Docker', iconKey: 'docker' },
-      { name: 'PostgreSQL', iconKey: 'postgresql' },
+      { name: 'Terraform', iconKey: 'terraform' },
       { name: 'MongoDB', iconKey: 'mongodb' },
     ],
   },

@@ -1,6 +1,7 @@
 import {
   SiAmazon,
   SiAngular,
+  SiGraphql,
   SiJavascript,
   SiNodedotjs,
   SiPostgresql,
@@ -39,6 +40,26 @@ export const techVisuals = {
     label: 'Database',
     shortLabel: 'DB',
   },
+  'Express.js': {
+    assetPath: '/assets/express.png',
+    label: 'Express.js',
+    shortLabel: 'Ex',
+  },
+  expressjs: {
+    assetPath: '/assets/express.png',
+    label: 'Express.js',
+    shortLabel: 'Ex',
+  },
+  GraphQL: {
+    icon: SiGraphql,
+    label: 'GraphQL',
+    shortLabel: 'GQ',
+  },
+  graphql: {
+    icon: SiGraphql,
+    label: 'GraphQL',
+    shortLabel: 'GQ',
+  },
   JavaScript: {
     assetPath: '/assets/javascript.png',
     label: 'JavaScript',
@@ -75,6 +96,11 @@ export const techVisuals = {
     shortLabel: 'Rx',
   },
   Terraform: {
+    icon: SiTerraform,
+    label: 'Terraform',
+    shortLabel: 'Tf',
+  },
+  terraform: {
     icon: SiTerraform,
     label: 'Terraform',
     shortLabel: 'Tf',

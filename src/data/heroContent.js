@@ -1,4 +1,5 @@
 import {
+  CODING_PROFILE_URL,
   FULL_NAME,
   GITHUB_URL,
   LINKEDIN_URL,
@@ -33,7 +34,7 @@ export const HERO_SOCIAL_LINKS = [
   },
   {
     iconKey: 'code',
-    href: '#',
+    href: CODING_PROFILE_URL,
     label: 'Coding Profile',
   },
 ];
