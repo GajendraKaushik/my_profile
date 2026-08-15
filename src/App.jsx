@@ -29,6 +29,9 @@ function App() {
               <ProjectSection />
             </section>
           </main>
+          <footer className="app-footer">
+            <p className="app-footer__line">The more we build, the more we learn.</p>
+          </footer>
         </div>
       </div>
     </>

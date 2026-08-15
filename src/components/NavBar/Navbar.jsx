@@ -60,7 +60,7 @@ const Navbar = () => {
             GK
           </motion.div>
           <span className="text-xs sm:text-sm text-slate-400 font-mono tracking-wider">
-            {isRecruiter ? "SWE" : "DEV"}
+            <span style={{ color: 'var(--fg-3)' }}>{isRecruiter ? "SWE" : "DEV"}</span>
           </span>
         </a>
 

@@ -47,7 +47,7 @@ export default function SkillWidget({
               draggable="false"
             />
           ) : Icon ? (
-            <Icon size={28} className="text-slate-200/90" />
+            <Icon size={28} style={{ color: 'var(--fg)' }} />
           ) : (
             <span className="text-xs font-mono" style={{ color: accent }}>
               {shortLabel}
@@ -55,7 +55,7 @@ export default function SkillWidget({
           )}
         </div>
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-slate-100">{name}</div>
+          <div className="text-sm font-semibold" style={{ color: 'var(--fg)' }}>{name}</div>
           {note ? (
             <div className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--fg-3)' }}>
               {note}

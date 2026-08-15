@@ -24,7 +24,10 @@ function ProjectCard({ project, accent }) {
         background: 'var(--bg-card)',
       }}
     >
-      <h3 className="text-xl sm:text-2xl font-semibold text-slate-100 font-mono tracking-tight">
+      <h3
+        className="text-xl sm:text-2xl font-semibold font-mono tracking-tight"
+        style={{ color: 'var(--fg)' }}
+      >
         {project.title}
       </h3>
 
@@ -134,7 +137,10 @@ export default function ProjectSection() {
             </span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-100">
+          <h2
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight"
+            style={{ color: 'var(--fg)' }}
+          >
             Things I built
           </h2>
           <p className="mt-3 text-sm md:text-base" style={{ color: 'var(--fg-3)' }}>

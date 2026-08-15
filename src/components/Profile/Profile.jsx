@@ -183,7 +183,10 @@ export default function Profile() {
             </motion.p>
 
             <div className="space-y-3">
-              <h1 className="max-w-4xl text-4xl font-bold leading-tight text-slate-100 sm:text-5xl md:text-6xl">
+              <h1
+                className="max-w-4xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl"
+                style={{ color: 'var(--fg)' }}
+              >
                 <span className="block">{heroContent.headline}</span>
                 <span style={{ color: accent }}>{heroContent.headlineAccent}</span>
               </h1>

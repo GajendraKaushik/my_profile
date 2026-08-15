@@ -23,7 +23,10 @@ function SectionHeading({ accent, isRecruiter }) {
         >
           Experience
         </span>
-        <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-100 sm:text-4xl md:text-5xl">
+        <h2
+          className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+          style={{ color: 'var(--fg)' }}
+        >
           Where I&apos;ve shipped
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7" style={{ color: 'var(--fg-2)' }}>
@@ -111,12 +114,13 @@ function RecruiterExperienceCard({ experience, accent, index }) {
               </span>
             ) : null}
 
-            <h3 className="mt-3 text-xl font-semibold text-slate-100">
+            <h3 className="mt-3 text-xl font-semibold" style={{ color: 'var(--fg)' }}>
               <a
                 href={experience.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                className="inline-flex items-center gap-2 transition-colors"
+                style={{ color: 'inherit' }}
               >
                 {experience.company}
                 <ExternalLink size={16} />
@@ -206,7 +210,7 @@ function DeveloperExperienceCard({ experience, accent, index }) {
           <div className="text-sm" style={{ color: accent }}>
             commit {experience.period}
           </div>
-          <h3 className="mt-2 text-lg font-semibold text-slate-100">
+          <h3 className="mt-2 text-lg font-semibold" style={{ color: 'var(--fg)' }}>
             {developerTitle}
           </h3>
         </div>

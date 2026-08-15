@@ -110,7 +110,8 @@ const SkillSection = () => {
               hidden: { opacity: 0, y: 18 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
             }}
-            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-100"
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight"
+            style={{ color: 'var(--fg)' }}
           >
             {isRecruiter ? 'What I bring to your team' : 'What I actually know'}
           </motion.h2>
@@ -154,7 +155,10 @@ const SkillSection = () => {
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-1 h-5 rounded-sm" style={{ background: accent }} />
-                    <div className="text-xs font-mono tracking-[0.22em] uppercase text-slate-200/90">
+                    <div
+                      className="text-xs font-mono tracking-[0.22em] uppercase"
+                      style={{ color: 'var(--fg)' }}
+                    >
                       {group.label}
                     </div>
                   </div>
@@ -188,14 +192,14 @@ const SkillSection = () => {
                                 draggable="false"
                               />
                             ) : techVisual.icon ? (
-                              <techVisual.icon size={24} className="text-slate-200/90" />
+                              <techVisual.icon size={24} style={{ color: 'var(--fg)' }} />
                             ) : (
                               <span className="text-[10px] font-mono" style={{ color: accent }}>
                                 {techVisual.shortLabel}
                               </span>
                             )}
                           </div>
-                          <div className="text-sm text-slate-200/80">{skill.name}</div>
+                          <div className="text-sm" style={{ color: 'var(--fg-2)' }}>{skill.name}</div>
                         </div>
                       </div>
                     );

@@ -92,13 +92,10 @@ export const RECRUITER_SKILL_GROUPS = [
 ];
 
 export const DEVELOPER_SKILLS = [
-  { name: 'Django', iconKey: 'django', note: 'Where I live. 2 years deep.' },
   { name: 'Python', iconKey: 'python', note: 'First language I actually liked.' },
-  { name: 'Spring Boot', iconKey: 'springboot', note: 'Enterprise APIs. Hibernate made me cry once.' },
   { name: 'React', iconKey: 'react', note: 'I understand hooks now. Took a while.' },
   { name: 'Angular', iconKey: 'angular', note: 'RxJS and I have a complicated relationship.' },
   { name: 'TypeScript', iconKey: 'typescript', note: 'Once you go typed, you never go back.' },
-  { name: 'PostgreSQL', iconKey: 'postgresql', note: 'Indexes are magic. Write the query plan.' },
   { name: 'AWS', iconKey: 'aws', note: 'S3, EC2. Still afraid of billing alerts.' },
   { name: 'Docker', iconKey: 'docker', note: '"Works on my machine" — now ships everywhere.' },
   { name: 'MongoDB', iconKey: 'mongodb', note: 'Schema-less, until you wish you had one.' },
