@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github } from 'lucide-react';
+import { ExternalLink, Github, Play } from 'lucide-react';
 import { DUMMY_PROJECTS } from '../../constants.js';
 import { useViewer } from '../../context/ViewerContext.jsx';
 import { getTechVisual } from '../../data/techVisuals.js';
@@ -9,6 +9,82 @@ function SectionLabel({ children, color }) {
   return (
     <div className="text-xs font-mono tracking-[0.22em] uppercase" style={{ color }}>
       {children}
+    </div>
+  );
+}
+
+function prefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function ProjectVideo({ video, title, accent }) {
+  const videoRef = useRef(null);
+  const [reducedMotion] = useState(prefersReducedMotion);
+  const [userStarted, setUserStarted] = useState(false);
+
+  useEffect(() => {
+    const element = videoRef.current;
+    if (!element || reducedMotion || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          element.play().catch(() => {});
+        } else {
+          element.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  const showPlayButton = reducedMotion && !userStarted;
+
+  const handlePlay = () => {
+    setUserStarted(true);
+    videoRef.current?.play().catch(() => {});
+  };
+
+  return (
+    <div
+      className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl border"
+      style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)' }}
+    >
+      <video
+        ref={videoRef}
+        className="h-full w-full object-cover"
+        src={video.src}
+        poster={video.poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        controls={userStarted}
+        aria-label={`${title} preview video`}
+      />
+      {showPlayButton && (
+        <button
+          type="button"
+          onClick={handlePlay}
+          className="absolute inset-0 flex items-center justify-center"
+          aria-label={`Play ${title} preview`}
+        >
+          <span
+            className="flex h-14 w-14 items-center justify-center rounded-full border backdrop-blur-sm"
+            style={{
+              color: accent,
+              borderColor: 'rgba(255,255,255,0.18)',
+              background: 'rgba(8,12,20,0.6)',
+            }}
+          >
+            <Play size={22} />
+          </span>
+        </button>
+      )}
     </div>
   );
 }
@@ -24,6 +100,8 @@ function ProjectCard({ project, accent }) {
         background: 'var(--bg-card)',
       }}
     >
+      {project.video && <ProjectVideo video={project.video} title={project.title} accent={accent} />}
+
       <h3
         className="text-xl sm:text-2xl font-semibold font-mono tracking-tight"
         style={{ color: 'var(--fg)' }}
@@ -107,6 +185,17 @@ function ProjectCard({ project, accent }) {
         >
           View Code <Github size={16} />
         </a>
+        {project.demoUrl && project.demoUrl !== '#' && (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 transition-colors"
+            style={{ color: '#34d399' }}
+          >
+            Live Demo <ExternalLink size={16} />
+          </a>
+        )}
       </div>
     </motion.div>
   );

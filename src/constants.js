@@ -17,6 +17,38 @@ export const RESUME_PDF_URL = '#';
 
 export const DUMMY_PROJECTS = [
   {
+    title: 'Ask Your Files',
+    problem:
+      'I wanted to ask questions about my own documents and trust the answers, instead of a chatbot that guesses and cannot show where an answer came from.',
+    solution:
+      'Built a RAG app where users upload PDF, DOCX, TXT or Markdown files. Documents are chunked and embedded locally, stored in Postgres with pgvector, retrieved with reranking and answered by Gemini, with every answer quoting and linking its source passage.',
+    impact:
+      'Taught me how a retrieval pipeline works end to end, how to keep each user\'s data private with row-level security, and how to say "the documents don\'t cover this" instead of guessing.',
+    stack: ['Next.js', 'TypeScript', 'Express.js', 'Supabase', 'PostgreSQL', 'AI'],
+    githubUrl: 'https://github.com/GajendraKaushik/ask_your_file',
+    demoUrl: '#',
+    video: {
+      src: '/videos/ask-your-files.mp4',
+      poster: '/videos/ask-your-files-poster.jpg',
+    },
+  },
+  {
+    title: 'Expense Tracker',
+    problem:
+      'I wanted a personal expense tracker that stays correct under real client behaviour, where retries, refreshes and flaky networks can easily create duplicate expenses.',
+    solution:
+      'Built a React and Vite frontend with an Express API. Every create request carries an idempotency key, amounts are stored in paise to avoid floating-point drift, and the list supports category filters, sorting and a running total.',
+    impact:
+      'Helped me design for failure cases first, and showed me how a clean service and repository split keeps the logic testable and ready to move to a real database.',
+    stack: ['React', 'Vite', 'Node.js', 'Express.js'],
+    githubUrl: 'https://github.com/GajendraKaushik/FenmoProject',
+    demoUrl: 'https://fenmo-project-frontend.vercel.app/',
+    video: {
+      src: '/videos/expense-tracker.mp4',
+      poster: '/videos/expense-tracker-poster.jpg',
+    },
+  },
+  {
     title: 'Sports Store',
     problem:
       'I wanted to build a full-stack sports store where users can browse products, manage carts, and complete a complete purchase flow.',

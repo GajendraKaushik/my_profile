@@ -7,8 +7,10 @@ import {
   SiPostgresql,
   SiPython,
   SiReact,
+  SiSupabase,
   SiTerraform,
   SiTypescript,
+  SiVite,
 } from 'react-icons/si';
 import { FaDatabase } from 'react-icons/fa';
 
@@ -149,6 +151,21 @@ export const techVisuals = {
     assetPath: '/assets/java.png',
     label: 'Java',
     shortLabel: 'Jv',
+  },
+  'Next.js': {
+    assetPath: '/assets/nextjs.png',
+    label: 'Next.js',
+    shortLabel: 'Nx',
+  },
+  Supabase: {
+    icon: SiSupabase,
+    label: 'Supabase',
+    shortLabel: 'Sb',
+  },
+  Vite: {
+    icon: SiVite,
+    label: 'Vite',
+    shortLabel: 'Vt',
   },
   'Spring Boot': {
     assetPath: '/assets/spring.png',

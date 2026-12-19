@@ -5,6 +5,7 @@ import Profile from './components/Profile/Profile';
 import Experience from './components/Experience';
 import SkillSection from './components/Skill/SkillSection';
 import ProjectSection from './components/Projects/ProjectSection.jsx';
+import DeliveryFlow from './components/DeliveryFlow/DeliveryFlow.jsx';
 import { useViewer } from './context/ViewerContext.jsx';
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
             <section id='skills'>
               <SkillSection />
             </section>
+            <DeliveryFlow />
             <section id="projects" className="pb-24">
               <ProjectSection />
             </section>
