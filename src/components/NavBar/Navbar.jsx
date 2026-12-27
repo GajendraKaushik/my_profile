@@ -2,6 +2,43 @@ import { motion } from "framer-motion";
 import React, { useEffect, useMemo, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useViewer, VIEWER_TYPES, COLOR_MODES } from "../../context/ViewerContext.jsx";
+import { getExperienceYears } from "../../utils/experience.js";
+
+// Counts from 0 up to the target once on load. Shows the final value straight away for reduced motion.
+function useCountUp(target, duration = 1000) {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setValue(target);
+      return undefined;
+    }
+    let frame;
+    let startTime;
+    const step = (now) => {
+      if (startTime === undefined) startTime = now;
+      const progress = Math.min(1, (now - startTime) / duration);
+      setValue(target * progress);
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+
+  return value;
+}
+
+// Live dot plus the years of experience, e.g. "● 3.4 yrs".
+const ExperienceCount = () => {
+  const years = useCountUp(getExperienceYears());
+  return (
+    <span className="inline-flex items-center gap-1.5" style={{ color: "#34d399" }}>
+      <span className="motion-safe:animate-pulse h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+      {years.toFixed(1)} yrs
+    </span>
+  );
+};
 
 const Navbar = () => {
   const { viewerType, accent, colorMode, toggleViewerType, setColorMode } = useViewer();
@@ -52,15 +89,9 @@ const Navbar = () => {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8 h-16 flex items-center justify-between">
         <a href="#about" className="flex items-center gap-2">
-          <motion.div
-            whileHover={{ scale: 1.04 }}
-            className="text-sm sm:text-base font-semibold tracking-wide"
-            style={{ color: accent }}
-          >
-            GK
-          </motion.div>
-          <span className="text-xs sm:text-sm text-slate-400 font-mono tracking-wider">
+          <span className="flex items-center gap-2 text-xs sm:text-sm font-mono tracking-wider">
             <span style={{ color: 'var(--fg-3)' }}>{isRecruiter ? "SWE" : "DEV"}</span>
+            <ExperienceCount />
           </span>
         </a>
 
