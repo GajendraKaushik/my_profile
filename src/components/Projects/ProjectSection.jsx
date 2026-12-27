@@ -90,35 +90,87 @@ function ProjectVideo({ video, title, accent }) {
   );
 }
 
-// Same data in both modes; only the order, labels and link emphasis change.
+// Same data in both modes; only the layout, order, labels and link emphasis change.
 const SECTION_ORDER = {
   recruiter: [
     { key: 'impact', label: 'Impact' },
     { key: 'problem', label: 'Challenge' },
     { key: 'solution', label: 'What I delivered' },
   ],
-  developer: [
-    { key: 'problem', label: 'Problem' },
-    { key: 'solution', label: 'Solution' },
-    { key: 'impact', label: 'Impact' },
-  ],
+};
+
+// Developer story lines. Falls back to the shared fields until dedicated copy exists.
+// "broke" only renders when a project has it, so nothing is invented.
+const DEVELOPER_NOTES = [
+  { key: 'tried', label: 'What I tried', get: (p) => p.tried ?? p.problem },
+  { key: 'broke', label: 'What broke', get: (p) => p.broke },
+  { key: 'learned', label: 'What I learned', get: (p) => p.learned ?? p.impact },
+];
+
+const DEVELOPER_NOTE_COLORS = {
+  tried: null, // uses the mode accent
+  broke: '#f87171',
+  learned: '#34d399',
 };
 
 const SECTION_TITLES = {
   recruiter: { label: 'Projects', heading: 'Things I built' },
-  developer: { label: '// projects', heading: 'What I actually built' },
+  developer: { heading: 'git log --reverse -- projects/' },
 };
 
 const SECTION_COPY = {
   recruiter: 'what I built • the impact it had • how it was delivered',
-  developer: 'personal projects • real decisions • code on GitHub',
 };
 
-function ProjectCard({ project, accent, isRecruiter }) {
-  const sections = SECTION_ORDER[isRecruiter ? 'recruiter' : 'developer'];
-  const chipClass = isRecruiter
-    ? 'px-2.5 py-1.5 text-[11px]'
-    : 'px-3 py-2 text-xs';
+function TechChips({ project, accent, chipClass }) {
+  return (
+    <>
+      {project.stack.map((tech) => {
+        const techVisual = getTechVisual(tech);
+        const IconComponent = techVisual.icon;
+        const assetPath = techVisual.assetPath;
+
+        return (
+          <div
+            key={tech}
+            className={`inline-flex items-center gap-2 rounded-xl border font-semibold ${chipClass}`}
+            style={{
+              color: 'var(--fg-2)',
+              borderColor: 'rgba(255,255,255,0.10)',
+              background: 'rgba(255,255,255,0.03)',
+            }}
+            title={techVisual.label}
+          >
+            <span
+              className="flex h-6 w-6 items-center justify-center rounded-md"
+              style={{
+                color: accent,
+                background: `${accent}10`,
+              }}
+            >
+              {assetPath ? (
+                <img
+                  src={assetPath}
+                  alt={techVisual.label}
+                  className="h-4 w-4 object-contain"
+                  draggable="false"
+                />
+              ) : IconComponent ? (
+                <IconComponent size={14} />
+              ) : (
+                <span className="text-[10px] font-mono">{techVisual.shortLabel}</span>
+              )}
+            </span>
+            <span className="font-mono">{techVisual.label}</span>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+function ProjectLinks({ project, accent, isRecruiter }) {
+  const hasDemo = project.demoUrl && project.demoUrl !== '#';
 
   const codeLink = (
     <a
@@ -133,18 +185,89 @@ function ProjectCard({ project, accent, isRecruiter }) {
     </a>
   );
 
-  const demoLink = project.demoUrl && project.demoUrl !== '#' ? (
+  const demoLink = hasDemo ? (
     <a
       key="demo"
       href={project.demoUrl}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 transition-colors"
-      style={{ color: accent }}
+      style={{ color: isRecruiter ? accent : 'var(--fg-3)' }}
     >
       Live Demo <ExternalLink size={16} />
     </a>
   ) : null;
+
+  return <>{isRecruiter ? [demoLink, codeLink] : [codeLink, demoLink]}</>;
+}
+
+// Developer layout: git-log commit card. Story lines sit on the card, labelled by meaning.
+function DeveloperProjectCard({ project, accent, index }) {
+  const commitTitle = project.developerTitle ?? `feat: ${project.title}`;
+  const notes = DEVELOPER_NOTES.map((note) => ({ ...note, text: note.get(project) })).filter((n) => n.text);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, delay: index * 0.1 }}
+      className="flex h-full flex-col rounded-xl border p-5 md:p-6"
+      style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}
+    >
+      <div className="text-sm font-mono" style={{ color: accent }}>
+        commit {index === 0 ? 'Latest' : 'Earlier'}
+      </div>
+      <h3 className="mt-2 text-lg font-semibold font-mono" style={{ color: 'var(--fg)' }}>
+        {commitTitle}
+      </h3>
+
+      <div className="mt-5 space-y-4">
+        {notes.map(({ key, label, text }) => (
+          <div key={key}>
+            <span
+              className="block font-mono text-[11px] uppercase tracking-[0.12em]"
+              style={{ color: DEVELOPER_NOTE_COLORS[key] ?? accent }}
+            >
+              {label}
+            </span>
+            <p className="mt-1 text-sm leading-7" style={{ color: 'var(--fg-2)' }}>
+              {text}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {project.stack.map((tech) => {
+          const techVisual = getTechVisual(tech);
+          const IconComponent = techVisual.icon;
+          return (
+            <span key={tech} title={techVisual.label} className="flex h-5 w-5 items-center justify-center" style={{ color: 'var(--fg-2)' }}>
+              {techVisual.assetPath ? (
+                <img src={techVisual.assetPath} alt={techVisual.label} className="h-5 w-5 object-contain" draggable="false" />
+              ) : IconComponent ? (
+                <IconComponent size={18} />
+              ) : (
+                <span className="text-[10px] font-mono">{techVisual.shortLabel}</span>
+              )}
+            </span>
+          );
+        })}
+      </div>
+
+      <div className="mt-auto flex flex-wrap gap-6 pt-5 text-sm font-mono">
+        <ProjectLinks project={project} accent={accent} isRecruiter={false} />
+      </div>
+    </motion.div>
+  );
+}
+
+function ProjectCard({ project, accent, isRecruiter, index }) {
+  if (!isRecruiter) {
+    return <DeveloperProjectCard project={project} accent={accent} index={index} />;
+  }
 
   return (
     <motion.div
@@ -166,7 +289,7 @@ function ProjectCard({ project, accent, isRecruiter }) {
       </h3>
 
       <div className="mt-6 space-y-5">
-        {sections.map(({ key, label }) => (
+        {SECTION_ORDER.recruiter.map(({ key, label }) => (
           <div key={key} className="space-y-2">
             <SectionLabel color={accent}>{label}</SectionLabel>
             <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--fg-2)' }}>
@@ -177,50 +300,11 @@ function ProjectCard({ project, accent, isRecruiter }) {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        {project.stack.map((tech) => {
-          const techVisual = getTechVisual(tech);
-          const IconComponent = techVisual.icon;
-          const assetPath = techVisual.assetPath;
-
-          return (
-            <div
-              key={tech}
-              className={`inline-flex items-center gap-2 rounded-xl border font-semibold ${chipClass}`}
-              style={{
-                color: 'var(--fg-2)',
-                borderColor: 'rgba(255,255,255,0.10)',
-                background: 'rgba(255,255,255,0.03)',
-              }}
-              title={techVisual.label}
-            >
-              <span
-                className="flex h-6 w-6 items-center justify-center rounded-md"
-                style={{
-                  color: accent,
-                  background: `${accent}10`,
-                }}
-              >
-                {assetPath ? (
-                  <img
-                    src={assetPath}
-                    alt={techVisual.label}
-                    className="h-4 w-4 object-contain"
-                    draggable="false"
-                  />
-                ) : IconComponent ? (
-                  <IconComponent size={14} />
-                ) : (
-                  <span className="text-[10px] font-mono">{techVisual.shortLabel}</span>
-                )}
-              </span>
-              <span className="font-mono">{techVisual.label}</span>
-            </div>
-          );
-        })}
+        <TechChips project={project} accent={accent} chipClass="px-2.5 py-1.5 text-[11px]" />
       </div>
 
       <div className="mt-6 flex flex-wrap gap-6 text-sm font-mono">
-        {isRecruiter ? [demoLink, codeLink] : [codeLink, demoLink]}
+        <ProjectLinks project={project} accent={accent} isRecruiter />
       </div>
     </motion.div>
   );
@@ -230,7 +314,7 @@ export default function ProjectSection() {
   const { accent, viewerType } = useViewer();
   const isRecruiter = viewerType === VIEWER_TYPES.recruiter;
   const copy = isRecruiter ? SECTION_TITLES.recruiter : SECTION_TITLES.developer;
-  const subtitle = SECTION_COPY[isRecruiter ? 'recruiter' : 'developer'];
+  const subtitle = SECTION_COPY.recruiter;
 
   return (
     <section className="py-14 md:py-20 relative overflow-hidden">
@@ -238,34 +322,61 @@ export default function ProjectSection() {
       <ConstellationBackground accent={accent} />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          viewport={{ once: true }}
-          className="mb-10 md:mb-14"
-        >
-          <span
-            className="inline-block mb-3 rounded-md border px-3 py-1 text-xs font-mono tracking-[0.16em] uppercase"
-            style={{ background: `${accent}14`, borderColor: `${accent}25`, color: accent }}
+        {isRecruiter ? (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            viewport={{ once: true }}
+            className="mb-10 md:mb-14"
           >
-            {copy.label}
-          </span>
+            <span
+              className="inline-block mb-3 rounded-md border px-3 py-1 text-xs font-mono tracking-[0.16em] uppercase"
+              style={{ background: `${accent}14`, borderColor: `${accent}25`, color: accent }}
+            >
+              {copy.label}
+            </span>
 
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight"
-            style={{ color: 'var(--fg)' }}
+            <h2
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight"
+              style={{ color: 'var(--fg)' }}
+            >
+              {copy.heading}
+            </h2>
+            <p className="mt-3 text-sm md:text-base" style={{ color: 'var(--fg-3)' }}>
+              {subtitle}
+            </p>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: -14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="mb-10 md:mb-14"
           >
-            {copy.heading}
-          </h2>
-          <p className="mt-3 text-sm md:text-base" style={{ color: 'var(--fg-3)' }}>
-            {subtitle}
-          </p>
-        </motion.div>
+            <div className="flex items-center gap-3">
+              <span style={{ color: accent }}>$</span>
+              <span className="text-sm" style={{ color: 'var(--fg-3)' }}>
+                {copy.heading}
+              </span>
+            </div>
+            <div
+              className="mt-4 h-px w-full"
+              style={{ background: `linear-gradient(90deg, ${accent}40 0%, transparent 60%)` }}
+            />
+          </motion.div>
+        )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {DUMMY_PROJECTS.map((project) => (
-            <ProjectCard key={project.title} project={project} accent={accent} isRecruiter={isRecruiter} />
+        <div className={isRecruiter ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : 'grid grid-cols-1 md:grid-cols-2 gap-5'}>
+          {DUMMY_PROJECTS.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              accent={accent}
+              isRecruiter={isRecruiter}
+              index={index}
+            />
           ))}
         </div>
       </div>
