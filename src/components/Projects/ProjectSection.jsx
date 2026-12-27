@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Play } from 'lucide-react';
 import { DUMMY_PROJECTS } from '../../constants.js';
-import { useViewer } from '../../context/ViewerContext.jsx';
+import { useViewer, VIEWER_TYPES } from '../../context/ViewerContext.jsx';
 import { getTechVisual } from '../../data/techVisuals.js';
+import ConstellationBackground from '../Shared/ConstellationBackground.jsx';
 
 function SectionLabel({ children, color }) {
   return (
@@ -89,7 +90,62 @@ function ProjectVideo({ video, title, accent }) {
   );
 }
 
-function ProjectCard({ project, accent }) {
+// Same data in both modes; only the order, labels and link emphasis change.
+const SECTION_ORDER = {
+  recruiter: [
+    { key: 'impact', label: 'Impact' },
+    { key: 'problem', label: 'Challenge' },
+    { key: 'solution', label: 'What I delivered' },
+  ],
+  developer: [
+    { key: 'problem', label: 'Problem' },
+    { key: 'solution', label: 'Solution' },
+    { key: 'impact', label: 'Impact' },
+  ],
+};
+
+const SECTION_TITLES = {
+  recruiter: { label: 'Projects', heading: 'Things I built' },
+  developer: { label: '// projects', heading: 'What I actually built' },
+};
+
+const SECTION_COPY = {
+  recruiter: 'what I built • the impact it had • how it was delivered',
+  developer: 'personal projects • real decisions • code on GitHub',
+};
+
+function ProjectCard({ project, accent, isRecruiter }) {
+  const sections = SECTION_ORDER[isRecruiter ? 'recruiter' : 'developer'];
+  const chipClass = isRecruiter
+    ? 'px-2.5 py-1.5 text-[11px]'
+    : 'px-3 py-2 text-xs';
+
+  const codeLink = (
+    <a
+      key="code"
+      href={project.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 transition-colors"
+      style={{ color: accent }}
+    >
+      View Code <Github size={16} />
+    </a>
+  );
+
+  const demoLink = project.demoUrl && project.demoUrl !== '#' ? (
+    <a
+      key="demo"
+      href={project.demoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 transition-colors"
+      style={{ color: accent }}
+    >
+      Live Demo <ExternalLink size={16} />
+    </a>
+  ) : null;
+
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -110,26 +166,14 @@ function ProjectCard({ project, accent }) {
       </h3>
 
       <div className="mt-6 space-y-5">
-        <div className="space-y-2">
-          <SectionLabel color="#f2c078">Problem</SectionLabel>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--fg-2)' }}>
-            {project.problem}
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <SectionLabel color="#f2c078">Solution</SectionLabel>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--fg-2)' }}>
-            {project.solution}
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <SectionLabel color="#34d399">Impact</SectionLabel>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--fg-2)' }}>
-            {project.impact}
-          </p>
-        </div>
+        {sections.map(({ key, label }) => (
+          <div key={key} className="space-y-2">
+            <SectionLabel color={accent}>{label}</SectionLabel>
+            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--fg-2)' }}>
+              {project[key]}
+            </p>
+          </div>
+        ))}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -141,7 +185,7 @@ function ProjectCard({ project, accent }) {
           return (
             <div
               key={tech}
-              className="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold"
+              className={`inline-flex items-center gap-2 rounded-xl border font-semibold ${chipClass}`}
               style={{
                 color: 'var(--fg-2)',
                 borderColor: 'rgba(255,255,255,0.10)',
@@ -176,38 +220,22 @@ function ProjectCard({ project, accent }) {
       </div>
 
       <div className="mt-6 flex flex-wrap gap-6 text-sm font-mono">
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 transition-colors"
-          style={{ color: '#f2c078' }}
-        >
-          View Code <Github size={16} />
-        </a>
-        {project.demoUrl && project.demoUrl !== '#' && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 transition-colors"
-            style={{ color: '#34d399' }}
-          >
-            Live Demo <ExternalLink size={16} />
-          </a>
-        )}
+        {isRecruiter ? [demoLink, codeLink] : [codeLink, demoLink]}
       </div>
     </motion.div>
   );
 }
 
 export default function ProjectSection() {
-  const { accent } = useViewer();
+  const { accent, viewerType } = useViewer();
+  const isRecruiter = viewerType === VIEWER_TYPES.recruiter;
+  const copy = isRecruiter ? SECTION_TITLES.recruiter : SECTION_TITLES.developer;
+  const subtitle = SECTION_COPY[isRecruiter ? 'recruiter' : 'developer'];
 
   return (
     <section className="py-14 md:py-20 relative overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--bg)' }} />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan-500/10 via-transparent to-transparent" />
+      <ConstellationBackground accent={accent} />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         <motion.div
@@ -217,29 +245,27 @@ export default function ProjectSection() {
           viewport={{ once: true }}
           className="mb-10 md:mb-14"
         >
-          <div
-            className="inline-flex items-center justify-center px-4 py-2 rounded-md mb-5 border"
-            style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.08)' }}
+          <span
+            className="inline-block mb-3 rounded-md border px-3 py-1 text-xs font-mono tracking-[0.16em] uppercase"
+            style={{ background: `${accent}14`, borderColor: `${accent}25`, color: accent }}
           >
-            <span className="text-xs font-mono tracking-[0.35em] uppercase" style={{ color: '#f2c078' }}>
-              Projects
-            </span>
-          </div>
+            {copy.label}
+          </span>
 
           <h2
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight"
             style={{ color: 'var(--fg)' }}
           >
-            Things I built
+            {copy.heading}
           </h2>
           <p className="mt-3 text-sm md:text-base" style={{ color: 'var(--fg-3)' }}>
-            personal projects • real decisions • code on GitHub
+            {subtitle}
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {DUMMY_PROJECTS.map((project) => (
-            <ProjectCard key={project.title} project={project} accent={accent} />
+            <ProjectCard key={project.title} project={project} accent={accent} isRecruiter={isRecruiter} />
           ))}
         </div>
       </div>

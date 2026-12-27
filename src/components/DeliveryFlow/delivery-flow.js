@@ -37,6 +37,22 @@ const STEPS = [
     tags: ['Release', 'Monitoring', 'Feedback loop'] }
 ];
 
+/* Recruiter copy: same eight stages, outcome-first wording. Developer uses STEPS as written. */
+const RECRUITER = {
+  heading: 'From a clear brief to a product that works for users',
+  lede: 'Every project follows the same path: agreed outcomes, visible progress, and releases that reach users reliably.',
+  steps: {
+    ask: { title: 'Agree on the outcome', text: 'We start by agreeing what success looks like in plain terms, before any build work begins.', tags: ['Clear scope', 'Agreed success measures'] },
+    plan: { title: 'Make progress visible', text: 'Work is broken into small deliverables with estimates, so progress is visible from the first week.', tags: ['Visible progress', 'Realistic estimates'] },
+    design: { title: 'Design for growth', text: 'The system is mapped with its trade-offs and costs noted, so the product can grow without rework.', tags: ['Scalable design', 'Cost awareness'] },
+    split: { title: 'Work in parallel', text: 'Frontend, backend and platform work moves at the same time and is reviewed before it is merged.', tags: ['Parallel delivery', 'Quality review'] },
+    build: { title: 'Build the full product', text: 'Both the user-facing screens and the services behind them are built and connected end to end.', tags: ['Web and mobile', 'Reliable services'] },
+    ship: { title: 'Release with confidence', text: 'Every change is checked and deployed automatically, so releases are predictable and low risk.', tags: ['Automated checks', 'Predictable releases'] },
+    run: { title: 'Run it reliably', text: 'The product runs on cloud infrastructure that scales with demand and is defined as code.', tags: ['Scales with demand', 'Infrastructure as code'] },
+    deliver: { title: 'Get it to users and learn', text: 'The release reaches real users, and their feedback shapes the next round of work.', tags: ['User feedback', 'Continuous improvement'] }
+  }
+};
+
 const ICONS = {
   ask: 'M4 5h16v11H10l-6 4z',
   plan: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
@@ -49,8 +65,7 @@ const ICONS = {
 };
 
 const css = `
-:host{display:block;container-type:inline-size;--bg:#080c14;--c1:#0f1624;--c2:#141d2e;--ln:rgba(255,255,255,.09);
- --ink:#e9eef6;--mut:#8b97aa;--gold:#f2c078;--green:#34d399;--blue:#7cb7ff;--amber:#fbbf24;--e:cubic-bezier(.2,.75,.2,1);
+:host{display:block;container-type:inline-size;--c1:var(--bg-surface,#ffffff);--ln:var(--border,rgba(0,0,0,.12));--ink:var(--fg,#0f172a);--mut:var(--fg-2,#334155);--green:#34d399;--blue:#7cb7ff;--amber:#fbbf24;--e:cubic-bezier(.2,.75,.2,1);
  color:var(--ink);font-family:inherit}
 *{box-sizing:border-box;min-width:0}
 .df{font-family:var(--df-font,Inter),ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
@@ -61,16 +76,16 @@ const css = `
 .rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;position:relative}
 .rail button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;
  width:100%;padding:9px 10px;border-radius:12px;color:var(--mut);font-size:15px;font-weight:500;position:relative;overflow:hidden;transition:color .25s,background .25s}
-.rail button:hover{color:var(--ink);background:rgba(255,255,255,.03)}
-.rail button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rail button:hover{color:var(--ink);background:var(--bg-card,rgba(0,0,0,.025))}
+.rail button:focus-visible{outline:2px solid var(--accent,#f2c078);outline-offset:2px}
 .rail svg{width:34px;height:34px;padding:7px;border-radius:10px;border:1px solid var(--ln);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:all .25s}
-.rail .done{color:#b9c3d3}
+.rail .done{color:var(--fg-2,#334155)}
 .rail .done svg{border-color:rgba(52,211,153,.35);color:var(--green)}
 .rail [aria-selected=true]{color:var(--ink);background:var(--c1)}
-.rail [aria-selected=true] svg{color:#0b0f17;background:var(--gold);border-color:var(--gold)}
-.rail .bar{position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);opacity:.8}
+.rail [aria-selected=true] svg{color:#0b0f17;background:var(--accent,#f2c078);border-color:var(--accent,#f2c078)}
+.rail .bar{position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--accent,#f2c078);transform-origin:0 50%;transform:scaleX(0);opacity:.8}
 .panel{display:grid;gap:18px}
-.stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--ln);
+.stage{--ink:#e9eef6;--mut:#8b97aa;--c1:#0f1624;--ln:rgba(255,255,255,.09);--gold:#f2c078;color:var(--ink);position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;border:1px solid var(--ln);
  background:radial-gradient(120% 90% at 85% 0%,rgba(242,192,120,.10),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(124,183,255,.08),transparent 60%),#0b111c}
 .stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 85%)}
 .canvas{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0}
@@ -78,11 +93,11 @@ const css = `
 .cap h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em}
 .cap p{margin:0;grid-column:1;color:var(--mut);font-size:16px;max-width:64ch}
 .tags{grid-column:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.tags span{font-size:13px;padding:4px 11px;border-radius:99px;border:1px solid var(--ln);color:#c9d2df;background:rgba(255,255,255,.02)}
+.tags span{font-size:13px;padding:4px 11px;border-radius:99px;border:1px solid var(--ln);color:var(--fg-2,#334155);background:var(--bg-card,rgba(0,0,0,.025))}
 .ctl{grid-column:2;grid-row:1/span 3;display:flex;gap:8px}
 .ctl button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--ink)}
 .ctl button:hover{background:var(--c1)}
-.ctl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ctl button:focus-visible{outline:2px solid var(--accent,#f2c078);outline-offset:2px}
 .ctl svg{width:18px;height:18px;fill:currentColor}
 @container (max-width:780px){
  .body{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -357,8 +372,9 @@ class DeliveryFlow extends Base {
   connectedCallback() {
     if (this._root) { this._start(); return; }
     const r = this._root = this.attachShadow({ mode: 'open' });
-    const head = this.getAttribute('heading') ?? HEADING;
-    const lede = this.getAttribute('lede') ?? LEDE;
+    this.copy = this.getAttribute('mode') === 'recruiter' ? RECRUITER : null;
+    const head = this.getAttribute('heading') ?? this.copy?.heading ?? HEADING;
+    const lede = this.getAttribute('lede') ?? this.copy?.lede ?? LEDE;
     r.innerHTML = `<style>${css}</style>
 <section class="df" aria-label="How I work">
  ${head ? `<div class="head"><h2>${esc(head)}</h2>${lede ? `<p>${esc(lede)}</p>` : ''}</div>` : ''}
@@ -449,9 +465,10 @@ class DeliveryFlow extends Base {
       el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
       el.querySelectorAll('svg').forEach(v => { try { v.setCurrentTime(0); } catch { /* SVG animation API not supported */ } });
     });
-    this.$('.cap h3').textContent = s.title;
-    this.$('.cap p').textContent = s.text;
-    this.$('.tags').innerHTML = s.tags.map(t => `<span>${esc(t)}</span>`).join('');
+    const c = this.copy?.steps[s.id] ?? s;
+    this.$('.cap h3').textContent = c.title;
+    this.$('.cap p').textContent = c.text;
+    this.$('.tags').innerHTML = c.tags.map(t => `<span>${esc(t)}</span>`).join('');
     const tab = this.tabs[n], rail = tab.closest('ol');
     if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: tab.parentElement.offsetLeft - 8, behavior: this.reduced.matches ? 'auto' : 'smooth' });
     this.sync();

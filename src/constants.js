@@ -48,30 +48,6 @@ export const DUMMY_PROJECTS = [
       poster: '/videos/expense-tracker-poster.jpg',
     },
   },
-  {
-    title: 'Sports Store',
-    problem:
-      'I wanted to build a full-stack sports store where users can browse products, manage carts, and complete a complete purchase flow.',
-    solution:
-      'Built the application from scratch using a modular React, Node.js, Express, and MongoDB architecture with reusable frontend and backend layers.',
-    impact:
-      'Helped me learn system design, modular development, and how to structure a real product end to end instead of building isolated features.',
-    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
-    githubUrl: '#',
-    demoUrl: '#',
-  },
-  {
-    title: 'Video to Script',
-    problem:
-      'I wanted to design a backend workflow that can take a video source, extract transcript content, and turn it into a usable script through a production-minded pipeline.',
-    solution:
-      'Planned the system in layered phases with Express services, persistence, transcript processing, provider abstractions, and later AI-driven translation and script generation.',
-    impact:
-      'Strengthened my understanding of backend architecture, phased system design, clean interfaces, and how to grow a complex workflow without overbuilding too early.',
-    stack: ['Node.js', 'Express', 'MongoDB', 'API', 'AI'],
-    githubUrl: '#',
-    demoUrl: '#',
-  },
 ];
 
 export const SKILL_GROUPS = [

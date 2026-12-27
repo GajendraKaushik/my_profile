@@ -93,6 +93,10 @@ export function ViewerProvider({ children }) {
 
   const accent = useMemo(() => getAccent(viewerType, colorMode), [viewerType, colorMode]);
 
+  useEffect(() => {
+    document.documentElement.style.setProperty('--accent', accent);
+  }, [accent]);
+
   const value = useMemo(
     () => ({
       ready,
