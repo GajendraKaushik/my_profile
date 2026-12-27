@@ -31,7 +31,7 @@ export const DUMMY_PROJECTS = [
       'How to integrate AI into an app, build a RAG pipeline, and understand how its flow works.',
     stack: ['Next.js', 'TypeScript', 'Express.js', 'Supabase', 'PostgreSQL', 'AI'],
     githubUrl: 'https://github.com/GajendraKaushik/ask_your_file',
-    demoUrl: '#',
+    demoUrl: 'https://ask-your-files.vercel.app',
     video: {
       src: '/videos/ask-your-files.mp4',
       poster: '/videos/ask-your-files-poster.jpg',
@@ -45,6 +45,8 @@ export const DUMMY_PROJECTS = [
       'Built a React and Vite frontend with an Express API. Every create request carries an idempotency key, amounts are stored in paise to avoid floating-point drift, and the list supports category filters, sorting and a running total.',
     impact:
       'Helped me design for failure cases first, and showed me how a clean service and repository split keeps the logic testable and ready to move to a real database.',
+    broke:
+      'Nothing major has gone wrong yet. Fingers crossed it stays that way.',
     stack: ['React', 'Vite', 'Node.js', 'Express.js'],
     githubUrl: 'https://github.com/GajendraKaushik/FenmoProject',
     demoUrl: 'https://fenmo-project-frontend.vercel.app/',
@@ -128,6 +130,26 @@ export const EXPERIENCE_ENTRIES = [
     employmentType: 'Full-time',
     period: 'Current',
     current: true,
+    recruiterSummary:
+      'Full-stack engineer building customer-facing apps across frontend, backend, cloud and DevOps, with a focus on API performance, CI/CD and maintainable architecture.',
+    recruiterHighlights: [
+      'Cut API data-retrieval latency by 20% with GraphQL and REST APIs in Node.js.',
+      'Built serverless workflows with AWS Lambda, AppSync and Step Functions, using DynamoDB and S3.',
+      'Improved response times by 25% with backend cursor pagination on high-traffic workflows.',
+      'Built reusable Angular and React components in TypeScript, cutting feature rollout time by 15%.',
+      'Built an advanced search and filtering library that reduced user effort by 30%.',
+      'Built GitLab CI/CD pipelines and automated AWS provisioning with Terraform, cutting deployment time by 15%.',
+      'Set up Cypress E2E and unit-test coverage for critical workflows.',
+      'Designed a hub-and-spoke repository architecture, cutting codebase exploration time by 40%.',
+      'Integrated LLMs and AI agents into debugging, test generation and code review workflows.',
+    ],
+    developerTitle: 'feat: worked at Humanetics India',
+    developerNotes: [
+      '// cut API latency 20% with GraphQL + REST on Node.js.',
+      '// serverless flows on Lambda, AppSync and Step Functions.',
+      '// GitLab CI/CD + Terraform: deploys 15% faster.',
+      '// hub-and-spoke repos: 40% less time lost in the codebase.',
+    ],
     skills: ['Angular','Reactjs', 'Nodejs', 'TypeScript', 'CI/CD', 'AWS', 'PostgreSQL', 'Terraform', 'AI', 'Python'],
   },
   {
@@ -138,6 +160,20 @@ export const EXPERIENCE_ENTRIES = [
     employmentType: 'Full-time',
     period: 'Previous',
     current: false,
+    recruiterSummary:
+      'Early-career Python backend work and monitoring for networking systems.',
+    recruiterHighlights: [
+      'Developed and debugged Python backend components for networking systems, improving reliability for enterprise users.',
+      'Built Grafana dashboards for real-time system visibility, speeding up issue detection and troubleshooting.',
+    ],
+    developerTitle: 'feat: worked at Cisco Systems',
+    developerNotes: [
+      '// Python backend components for networking systems.',
+      '// Grafana dashboards for real-time system visibility.',
+      '// first hands-on experience of the SDLC.',
+      '// learned to map requirements to AWS use cases.',
+      '// first time hands-on with CI/CD pipelines and DevOps tools.',
+    ],
     skills: ['Python', 'JavaScript', 'CI/CD', 'AWS', 'Terraform', 'Git', 'AI'],
   },
 ];
