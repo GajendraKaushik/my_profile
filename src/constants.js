@@ -18,11 +18,17 @@ export const DUMMY_PROJECTS = [
   {
     title: 'Ask Your Files',
     problem:
-      'I wanted to ask questions about my own documents and trust the answers, instead of a chatbot that guesses and cannot show where an answer came from.',
+      'Long documents take too long to read, and the requirements that matter get buried. Reading a large file end to end to find the few points you need is slow, and it is easy to miss something important.',
     solution:
-      'Built a RAG app where users upload PDF, DOCX, TXT or Markdown files. Documents are chunked and embedded locally, stored in Postgres with pgvector, retrieved with reranking and answered by Gemini, with every answer quoting and linking its source passage.',
+      'A RAG pipeline. Documents are split into chunks, embedded, and stored, so the app can find the parts that answer a question. Only those relevant, trimmed sections go to the LLM, and every answer quotes the source passage it came from.',
     impact:
-      'Taught me how a retrieval pipeline works end to end, how to keep each user\'s data private with row-level security, and how to say "the documents don\'t cover this" instead of guessing.',
+      'Answers come back faster for large documents. Sending only the relevant context also cut the memory load on the LLM, which had been causing production crashes during deployment.',
+    tried:
+      'Build something that cuts the time to read a huge document and quickly pull out the requirements.',
+    broke:
+      'Deployment kept breaking from memory overload, because the context fed to the LLM was too large.',
+    learned:
+      'How to integrate AI into an app, build a RAG pipeline, and understand how its flow works.',
     stack: ['Next.js', 'TypeScript', 'Express.js', 'Supabase', 'PostgreSQL', 'AI'],
     githubUrl: 'https://github.com/GajendraKaushik/ask_your_file',
     demoUrl: '#',
