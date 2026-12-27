@@ -15,6 +15,21 @@ import {
 import { FaDatabase } from 'react-icons/fa';
 
 export const techVisuals = {
+  LLM: {
+    assetPath: '/assets/llm.svg',
+    label: 'LLM',
+    shortLabel: 'LLM',
+  },
+  Claude: {
+    assetPath: '/assets/claude.png',
+    label: 'Claude',
+    shortLabel: 'Cl',
+  },
+  RAG: {
+    assetPath: '/assets/rag.svg',
+    label: 'RAG',
+    shortLabel: 'RAG',
+  },
   AI: {
     label: 'AI',
     shortLabel: 'AI',
@@ -213,7 +228,7 @@ export const techVisuals = {
     shortLabel: 'Node',
   },
   docker: {
-    assetPath: '/assets/git.png',
+    assetPath: '/assets/docker.png',
     label: 'Docker',
     shortLabel: 'Dk',
   },

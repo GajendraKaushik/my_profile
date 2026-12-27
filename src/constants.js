@@ -10,8 +10,7 @@ export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_HANDLE}/`;
 export const MAILTO = `mailto:${EMAIL}`;
 export const CODING_PROFILE_URL = 'https://takeuforward.org/profile/Gajendra_Kaushik';
 
-export const PROFILE_PIC_URL =
-  'https://github.com/GajendraKaushik/certificates_and_achievements/raw/main/Images/black.jpeg';
+export const PROFILE_PIC_URL = '/assets/profile.jpg';
 
 export const RESUME_PDF_URL = '#';
 
@@ -75,8 +74,8 @@ export const RECRUITER_SKILL_GROUPS = [
     skills: [
       { name: 'Python', iconKey: 'python' },
       { name: 'Node.js', iconKey: 'nodejs' },
-      { name: 'Express.js', iconKey: 'expressjs' },
-      { name: 'GraphQL', iconKey: 'graphql' },
+      { name: 'MongoDB', iconKey: 'mongodb' },
+      { name: 'RAG', iconKey: 'RAG' },
     ],
   },
   {
@@ -85,16 +84,16 @@ export const RECRUITER_SKILL_GROUPS = [
       { name: 'React', iconKey: 'react' },
       { name: 'Angular', iconKey: 'angular' },
       { name: 'TypeScript', iconKey: 'typescript' },
-      { name: 'Tailwind', iconKey: 'tailwind' },
+      { name: 'Git', iconKey: 'git' },
     ],
   },
   {
-    label: 'Infra & Tools',
+    label: 'Infra & AI',
     skills: [
       { name: 'AWS', iconKey: 'aws' },
       { name: 'Docker', iconKey: 'docker' },
-      { name: 'Terraform', iconKey: 'terraform' },
-      { name: 'MongoDB', iconKey: 'mongodb' },
+      { name: 'LLM', iconKey: 'LLM' },
+      { name: 'Claude', iconKey: 'Claude' },
     ],
   },
 ];
@@ -105,10 +104,13 @@ export const DEVELOPER_SKILLS = [
   { name: 'Angular', iconKey: 'angular', note: 'RxJS and I have a complicated relationship.' },
   { name: 'TypeScript', iconKey: 'typescript', note: 'Once you go typed, you never go back.' },
   { name: 'AWS', iconKey: 'aws', note: 'S3, EC2. Still afraid of billing alerts.' },
-  { name: 'Docker', iconKey: 'docker', note: '"Works on my machine" — now ships everywhere.' },
+  { name: 'Docker', iconKey: 'docker', note: 'Build. Package. Ship.' },
   { name: 'MongoDB', iconKey: 'mongodb', note: 'Schema-less, until you wish you had one.' },
   { name: 'Git', iconKey: 'git', note: 'git blame → git shame → git fix.' },
   { name: 'Node.js', iconKey: 'nodejs', note: 'Async all the way down.' },
+  { name: 'LLM', iconKey: 'LLM', note: 'Used with Gemini in Ask Your Files.' },
+  { name: 'RAG', iconKey: 'RAG', note: 'Chunking, embeddings and reranking with pgvector.' },
+  { name: 'Claude', iconKey: 'Claude', note: 'Plan. Automate. Ship fast.' },
 ];
 
 export const EXPERIENCE_ENTRIES = [
